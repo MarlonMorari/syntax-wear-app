@@ -5,6 +5,7 @@ import tenisCinza from "@/assets/images/galeria-tenis-cinza.jpg"
 import tenisRoxo from "@/assets/images/galeria-tenis-roxo.jpg"
 import tenisBrancoEPreto from "@/assets/images/galeria-tenis-branco-e-preto.jpg"
 import { Button } from "../Button"
+import { Overlay } from "../Overlay"
 
 export const Gallery = () => {
     return (
@@ -13,12 +14,10 @@ export const Gallery = () => {
                 <figure className="relative min-h-123.5 overflow-hidden rounded-[20px] [grid-area:highlight] lg:min-h-0">
                     <img className="absolute inset-0 h-full w-full object-cover" src={homem} alt="Modelo masculino usando tênis Syntax Wear" />
                     <figcaption className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-white">
-                        <h2 className="mb-2.5 text-xl font-medium leading-6 tracking-[0.08em]">Krypton One</h2>
-                        <p className="mb-5 text-2xl leading-8 tracking-[0.08em]">Estilo urbano com atitude</p>
-                        <div className="flex gap-2.5">
-                            <Button variant="secondary" size="sm">Feminino</Button>
-                            <Button variant="secondary" size="sm">Masculino</Button>
-                        </div>
+                        <Overlay title="Kripton One" subtitle="Estilo urbano com atitude" className="inset-0 justify-center">
+                            <Button variant='secondary'>Feminino</Button>
+                            <Button variant='secondary'>Masculino</Button>
+                        </Overlay>
                     </figcaption>
                 </figure>
 
