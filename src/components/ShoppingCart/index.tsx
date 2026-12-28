@@ -1,33 +1,23 @@
 import IconCart from "@/assets/images/icon-cart.png"
-import { useState } from "react"
-import MensTreeDasher from '@/assets/images/tree-dasher-2-natural-black-boyal-blue.webp'
-import MensTreeRunnerNz from '@/assets/images/tree-runner-nz-weathered-brown.webp'
-import MensWoolCruiser from '@/assets/images/wool-cruiser-burgundy.webp'
-import MensWoolCruiserSlipOn from '@/assets/images/wool-cruiser-slip-on-dark-grey.webp'
-import MensWoolCruiserWaterproof from '@/assets/images/wool-cruiser-waterproof-natural-black.webp'
+import { useContext, useState } from "react"
 import { formatCurrency } from "../../utils/format-currency"
-
-const productsInCart = [
-    { id: 1, name: 'Produto 1', image: MensTreeDasher, price: 35, quantity: 5 },
-    { id: 2, name: 'Produto 2', image: MensTreeRunnerNz, price: 75, quantity: 2 },
-    { id: 3, name: 'Produto 3', image: MensWoolCruiser, price: 85, quantity: 4 },
-    { id: 4, name: 'Produto 4', image: MensWoolCruiserSlipOn, price: 135, quantity: 6 },
-    { id: 5, name: 'Produto 5', image: MensWoolCruiserWaterproof, price: 15, quantity: 2 },
-    { id: 1, name: 'Produto 1', image: MensTreeDasher, price: 35, quantity: 5 },
-    { id: 2, name: 'Produto 2', image: MensTreeRunnerNz, price: 75, quantity: 2 },
-    { id: 3, name: 'Produto 3', image: MensWoolCruiser, price: 85, quantity: 4 },
-    { id: 4, name: 'Produto 4', image: MensWoolCruiserSlipOn, price: 135, quantity: 6 },
-    { id: 5, name: 'Produto 5', image: MensWoolCruiserWaterproof, price: 15, quantity: 2 },
-]
+import { CartContext } from "../../contexts/CartContext"
 
 export const ShoppingCart = () => {
 
     const [cartIsOpen, setCartIsOpen] = useState<boolean>(false)
 
+    const { cart, remove, increment, decrement } = useContext(CartContext)
+
     return (
         <>
-            <button className="cursor-pointer" onClick={() => setCartIsOpen(!cartIsOpen)}>
+            <button className="cursor-pointer relative" onClick={() => setCartIsOpen(!cartIsOpen)}>
                 <img src={IconCart} alt="icone carrinho de compras" />
+                {cart.length > 0 && (
+                    <span className='absolute -top-2 -right-3 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs'>
+                        {cart.length}
+                    </span>
+                )}
             </button>
 
             <div className={`${cartIsOpen ? 'w-full bg-black/70 visible' : 'bg-transparent invisible'} fixed top-0 bottom-0 left-0 right-0`}
@@ -36,7 +26,7 @@ export const ShoppingCart = () => {
                 <div className={`${cartIsOpen ? 'translate-x-0' : 'translate-x-full'} absolute top-0 right-0 bottom-0 bg-white pt-6 transition-all duration-500 ease-in-out w-75 md:106`} onClick={(e) => e.stopPropagation()}>
                     <header className="flex items-center justify-between px-5">
                         <p className="text-2xl font-bold">
-                            Carrinho ({productsInCart.length})
+                            Carrinho ({cart.length})
                         </p>
                         <button className="cursor-pointer text-xl" onClick={() => setCartIsOpen(!cartIsOpen)}>
                             X
@@ -44,9 +34,9 @@ export const ShoppingCart = () => {
                     </header>
 
                     <ul className="px-4 overflow-y-auto scrollbar-hide h-[calc(100%-140px)] flex flex-col gap-3">
-                        {productsInCart.map(product => (
+                        {cart.map(product => (
                             <li className="flex flex-col gap-1 px-6" key={product.id}>
-                                <button className='self-end text-sm '>X</button>
+                                <button className='self-end text-sm' onClick={() => remove(product.id)}>X</button>
 
                                 <div className="flex gap-4">
                                     <img className='w-16 h-16' src={product.image} alt="" />
@@ -63,9 +53,9 @@ export const ShoppingCart = () => {
                                         </p>
 
                                         <div className="border flex gap-6 py-1 px-3">
-                                            <button className="cursor-pointer">-</button>
+                                            <button className="cursor-pointer" onClick={() => decrement(product)}>-</button>
                                             <p>{product.quantity}</p>
-                                            <button className="cursor-pointer">+</button>
+                                            <button className="cursor-pointer" onClick={() => increment(product)}>+</button>
                                         </div>
                                     </div>
                                 </div>

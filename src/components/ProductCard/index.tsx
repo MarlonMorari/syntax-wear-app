@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router"
 import type { Product } from "../../interfaces/product"
 import { MdAddShoppingCart } from "react-icons/md"
+import { useContext } from "react"
+import { CartContext } from "../../contexts/CartContext"
 
 
 interface ProductListProps {
@@ -8,6 +10,9 @@ interface ProductListProps {
 }
 
 export const ProductCard = ({ product } : ProductListProps) => {
+
+    const { add } = useContext(CartContext)
+
     return (
         <div className="bg-white rounded-2xl shadow-md">
             <Link to="/products/$productId" params={{ productId: String(product.id)}}>
@@ -23,7 +28,7 @@ export const ProductCard = ({ product } : ProductListProps) => {
 
                 <div className="flex justify-between mt-2.5">
                     <p className="font-bold">R${product.price},00</p>
-                    <button className="cursor-pointer">
+                    <button className="cursor-pointer" onClick={() => add(product)}>
                         <MdAddShoppingCart className="w-7 h-7" />
                     </button>
                 </div>
